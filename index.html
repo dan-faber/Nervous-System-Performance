@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nervous System and Performance</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #FFFFFF;
+    color: #1B2A4A;
+    font-family: Georgia, 'Times New Roman', serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { max-width: 800px; margin: 0 auto; padding: 0 32px; }
+  .header {
+    padding: 56px 0 40px;
+    border-bottom: 3px solid #1B2A4A;
+    margin-bottom: 48px;
+    position: relative;
+  }
+  .header::after { content: ''; position: absolute; bottom: -6px; left: 0; width: 100%; height: 1px; background: #1B2A4A; }
+  .header .brand {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-weight: 700; font-size: 11px; letter-spacing: 3px;
+    text-transform: uppercase; color: #C6953C; margin-bottom: 16px;
+  }
+  .header h1 { font-weight: 700; font-size: 42px; line-height: 1.15; color: #1B2A4A; margin-bottom: 12px; }
+  .header .subtitle {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-size: 16px; color: #666; font-weight: 400; line-height: 1.5;
+  }
+  .section { margin-bottom: 48px; }
+  .section-header {
+    display: flex; align-items: baseline; gap: 14px;
+    margin-bottom: 18px; border-bottom: 2px solid #F5EDD8; padding-bottom: 10px;
+  }
+  .section-number { font-weight: 700; font-size: 28px; color: #C6953C; line-height: 1; flex-shrink: 0; }
+  .section-title { font-weight: 700; font-size: 22px; color: #1B2A4A; line-height: 1.2; }
+  p {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-size: 15px; line-height: 1.7; color: #333; margin-bottom: 12px;
+  }
+  .callout {
+    font-size: 18px; font-weight: 700; color: #1B2A4A; line-height: 1.5;
+    margin: 20px 0; padding-left: 20px; border-left: 3px solid #C6953C;
+  }
+  .callout em { color: #C6953C; font-style: normal; }
+  .split-box { display: grid; grid-template-columns: 1fr 1fr; margin: 20px 0; border-radius: 8px; overflow: hidden; border: 1px solid #E5E5E1; }
+  .split-left, .split-right {
+    padding: 24px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  }
+  .split-left { background: #1B2A4A; color: #fff; }
+  .split-right { background: #F5EDD8; color: #1B2A4A; }
+  .split-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.7; margin-bottom: 6px; font-weight: 600; }
+  .split-pct { font-family: Georgia, 'Times New Roman', serif; font-size: 40px; font-weight: 700; line-height: 1; margin-bottom: 4px; }
+  .split-left .split-pct { color: #C6953C; }
+  .split-right .split-pct { color: #1B2A4A; }
+  .split-desc { font-size: 13px; font-weight: 600; }
+  .split-sub { font-size: 12px; opacity: 0.6; margin-top: 4px; }
+  .scan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0; }
+  .scan-item {
+    background: #F3F3F1; padding: 12px 16px; border-radius: 6px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-size: 14px; font-weight: 600; color: #1B2A4A; border-left: 3px solid #C6953C;
+  }
+  .cabinet { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 16px 0; }
+  .drawer {
+    background: #1B2A4A; color: #fff; padding: 10px 14px; border-radius: 4px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px;
+  }
+  .drawer .icon { width: 6px; height: 6px; background: #C6953C; border-radius: 50%; flex-shrink: 0; }
+  .chain { margin: 16px 0; display: flex; flex-direction: column; gap: 4px; }
+  .chain-row {
+    display: grid; grid-template-columns: 1fr auto 1fr auto 1fr;
+    align-items: center; gap: 8px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-size: 13px; background: #F3F3F1; padding: 8px 14px; border-radius: 4px;
+  }
+  .chain-row-solo {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-size: 13px; background: #F3F3F1; padding: 8px 14px; border-radius: 4px;
+    font-weight: 600; color: #1B2A4A;
+  }
+  .chain-arrow { color: #C6953C; font-weight: 700; font-size: 14px; }
+  .chain-trigger { font-weight: 600; color: #1B2A4A; }
+  .chain-emotion { color: #C6953C; font-weight: 700; }
+  .chain-feeling { color: #666; font-style: italic; }
+  .ladder { margin: 16px 0; border-radius: 6px; overflow: hidden; }
+  .rung { display: flex; align-items: stretch; }
+  .rung-num {
+    width: 48px; min-height: 52px; background: #1B2A4A; color: #C6953C;
+    font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 20px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .rung-content {
+    flex: 1; padding: 12px 16px; border-bottom: 1px solid #E5E5E1;
+    display: flex; align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  }
+  .rung:last-child .rung-content { border-bottom: none; }
+  .rung:nth-child(odd) .rung-content { background: #F3F3F1; }
+  .rung:nth-child(even) .rung-content { background: #FFFFFF; }
+  .rung-label { font-weight: 700; font-size: 14px; color: #1B2A4A; }
+  .rung-sub { font-size: 13px; color: #666; margin-left: 8px; }
+  .check-box { background: #F5EDD8; border: 2px solid #C6953C; border-radius: 8px; padding: 24px; margin: 16px 0; }
+  .check-label { font-weight: 700; font-size: 16px; color: #1B2A4A; margin-bottom: 12px; }
+  .check-step {
+    font-family: 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 14px; line-height: 1.8; color: #1B2A4A; font-weight: 500;
+  }
+  .check-step .arrow { color: #C6953C; margin-right: 4px; }
+  .drag-list { margin: 16px 0; display: flex; flex-direction: column; gap: 6px; }
+  .drag-item {
+    display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+    background: #F3F3F1; border-radius: 6px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-size: 14px; line-height: 1.5;
+  }
+  .drag-item .bullet { width: 8px; height: 8px; background: #C6953C; border-radius: 2px; flex-shrink: 0; }
+  .drag-item strong { color: #1B2A4A; }
+  .coach-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+  .coach-card {
+    padding: 20px; border-radius: 8px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-size: 14px; font-weight: 600; line-height: 1.5; text-align: center;
+  }
+  .coach-bad { background: #F3F3F1; border: 1px solid #E5E5E1; color: #666; }
+  .coach-good { background: #1B2A4A; color: #fff; }
+  .coach-arrow { font-size: 13px; margin-top: 6px; font-weight: 400; }
+  .coach-bad .coach-arrow { color: #999; }
+  .coach-good .coach-arrow { color: #C6953C; }
+  .ceiling-box {
+    background: #1B2A4A; border-radius: 8px; padding: 24px; margin: 16px 0; color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  }
+  .ceiling-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #C6953C; margin-bottom: 10px; font-weight: 700; }
+  .ceiling-item { font-size: 14px; line-height: 1.6; margin-bottom: 6px; padding-left: 16px; position: relative; }
+  .ceiling-item::before { content: '\2014'; position: absolute; left: 0; color: #C6953C; }
+  .divider-gold { height: 2px; background: linear-gradient(90deg, #C6953C, transparent); margin: 40px 0; }
+  .divider { height: 1px; background: #E5E5E1; margin: 48px 0; }
+  .note {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-size: 13px; color: #666; font-style: italic; margin-top: 8px;
+  }
+  .final { text-align: center; padding: 48px 0 64px; border-top: 3px solid #1B2A4A; position: relative; }
+  .final::before { content: ''; position: absolute; top: -6px; left: 0; width: 100%; height: 1px; background: #1B2A4A; }
+  .final h2 { font-weight: 700; font-size: 28px; color: #1B2A4A; margin-bottom: 12px; }
+  .final p { font-size: 16px; color: #666; max-width: 440px; margin: 0 auto; }
+  @media (max-width: 600px) {
+    .page { padding: 0 20px; }
+    .header h1 { font-size: 30px; }
+    .split-box, .scan-grid, .cabinet, .coach-pair { grid-template-columns: 1fr; }
+    .chain-row { grid-template-columns: 1fr; gap: 2px; }
+    .chain-arrow { display: none; }
+  }
+  @media print { .page { max-width: 100%; padding: 0 24px; } .section { page-break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="header">
+    <h1>The Nervous System<br>&amp; Performance</h1>
+    <div class="subtitle">Session notes &#x2014; Your system is running the show. Here's how to take it back.</div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-number">01</div><div class="section-title">The Two Time Zones</div></div>
+    <div class="section-body">
+      <p>We live in 2 time zones &#x2014; <strong>Present vs. Future.</strong> That gap creates JET LAG.</p>
+      <p>Anxiety is hovering over the problem you're anxious about in the future.</p>
+      <div class="callout">Anticipation vs. Anxiety &#x2014; you cannot handle both states. You have to handle one over the other.</div>
+      <p>Future thinking tends to be <strong>NEGATIVE.</strong> Get back into the present moment time zone.</p>
+      <p class="note">Internal Marketing &#x2014; Stripes to Stars.</p>
+    </div>
+  </div>
+  <div class="divider-gold"></div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-number">02</div><div class="section-title">The Math is Wrong</div></div>
+    <div class="section-body">
+      <p>Emotions tend to distract your focus. Car goes where your eyes go. What is the trigger?</p>
+      <div class="split-box">
+        <div class="split-left">
+          <div class="split-label">Conscious / Logic Mind</div>
+          <div class="split-pct">5%</div>
+          <div class="split-desc">of Result</div>
+          <div class="split-sub">but gets 95% of our Focus</div>
+        </div>
+        <div class="split-right">
+          <div class="split-label">Subconscious / Nervous System</div>
+          <div class="split-pct">95%</div>
+          <div class="split-desc">of Result</div>
+          <div class="split-sub">but gets only 5% of our Focus</div>
+        </div>
+      </div>
+      <p>The subconscious is driven by emotion &#x2014; so understand your emotions. <strong>Your emotions are a GPS.</strong></p>
+      <p><strong>Sub = Hardware (Pattern)</strong> &#x2014; runs your whole life.<br><strong>Nervous = Software</strong> &#x2014; trigger &#x2192; react or respond.</p>
+      <p class="note">Reference: Untethered Soul &#x2014; Michael Singer</p>
+    </div>
+  </div>
+  <div class="divider-gold"></div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-number">03</div><div class="section-title">Wired for Threat</div></div>
+    <div class="section-body">
+      <p>The nervous system asks one question: <strong>"Are you safe?"</strong></p>
+      <p>It scans for:</p>
+      <div class="scan-grid">
+        <div class="scan-item">Danger</div>
+        <div class="scan-item">Uncertainty</div>
+        <div class="scan-item">Loss of Control</div>
+        <div class="scan-item">Social Rejection</div>
+      </div>
+      <p>It doesn't care about money or success &#x2014; just <strong>NEGATIVE STUFF.</strong> It looks for threat in the world.</p>
+    </div>
+  </div>
+  <div class="divider-gold"></div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-number">04</div><div class="section-title">The Emotional Filing Cabinet</div></div>
+    <div class="section-body">
+      <p>The nervous system keeps an emotional filing cabinet:</p>
+      <div class="cabinet">
+        <div class="drawer"><span class="icon"></span>Fear &#x2014; Doubt</div>
+        <div class="drawer"><span class="icon"></span>Anger &#x2014; Embarrassment</div>
+        <div class="drawer"><span class="icon"></span>Frustration &#x2014; Judgement</div>
+        <div class="drawer"><span class="icon"></span>Rejection &#x2014; Anger</div>
+      </div>
+      <p>It has a file for every negative emotion.</p>
+      <div class="callout">When emotions aren't released, they get stored &#x2014; for hours, days, weeks. If they still don't get released, they stay in the <em>FILING CABINET.</em></div>
+      <p style="font-weight:600; margin-top:16px; margin-bottom:8px;">Real-world &#x2014; emotions &#x2192; feelings:</p>
+      <div class="chain">
+        <div class="chain-row">
+          <span class="chain-trigger">Client loss</span><span class="chain-arrow">&#x2192;</span>
+          <span class="chain-emotion">Fear</span><span class="chain-arrow">&#x2192;</span>
+          <span class="chain-feeling">Tight chest</span>
+        </div>
+        <div class="chain-row">
+          <span class="chain-trigger">Quota miss</span><span class="chain-arrow">&#x2192;</span>
+          <span class="chain-emotion">Upset</span><span class="chain-arrow">&#x2192;</span>
+          <span class="chain-feeling">Frustration</span>
+        </div>
+        <div class="chain-row-solo">"Going to lose my job"</div>
+        <div class="chain-row">
+          <span class="chain-trigger">Underperform</span><span class="chain-arrow">&#x2192;</span>
+          <span class="chain-emotion">Inadequate</span><span class="chain-arrow">&#x2192;</span>
+          <span class="chain-feeling">Fear</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="divider-gold"></div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-number">05</div><div class="section-title">What High Performers Get Taught</div></div>
+    <div class="section-body">
+      <p>What do high performers get <strong>TAUGHT</strong> to do when something goes wrong?</p>
+      <p>Higher in the org &#x2014; <strong>FASTER</strong> you have to move &#x2014; more on your plate.</p>
+      <p>Moving fast, higher up, taking on more &#x2014; all while carrying unresolved emotions.</p>
+      <div class="drag-list">
+        <div class="drag-item"><span class="bullet"></span><strong>Compartmentalize</strong></div>
+        <div class="drag-item"><span class="bullet"></span>Too many open files</div>
+        <div class="drag-item"><span class="bullet"></span>Less inclined to resolve them</div>
+        <div class="drag-item"><span class="bullet"></span>Told to grind it out</div>
+      </div>
+    </div>
+  </div>
+  <div class="divider-gold"></div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-number">06</div><div class="section-title">The Pattern Ladder</div></div>
+    <div class="section-body">
+      <p>Unresolved emotions don't just sit there. They build &#x2014; subconsciously:</p>
+      <div class="ladder">
+        <div class="rung"><div class="rung-num">1</div><div class="rung-content"><span class="rung-label">Once &#x2014; Event</span></div></div>
+        <div class="rung"><div class="rung-num">2</div><div class="rung-content"><span class="rung-label">Repeat &#x2014; Pattern</span></div></div>
+        <div class="rung"><div class="rung-num">3</div><div class="rung-content"><span class="rung-label">Pattern &#x2014; Baseline</span><span class="rung-sub">(trigger becomes your personality)</span></div></div>
+        <div class="rung"><div class="rung-num">4</div><div class="rung-content"><span class="rung-label">Baseline &#x2014; Personality</span></div></div>
+      </div>
+      <p>The nervous system looks for the same pattern. If unresolved, you behave <strong>"Defensive."</strong></p>
+      <div class="callout">All filing drawers open &#x2014; the whole system tips over.<br>Too many unresolved issues &#x2014; nervous system is <em>OVERLOADED.</em></div>
+    </div>
+  </div>
+  <div class="divider-gold"></div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-number">07</div><div class="section-title">The Fix: Emotion Check</div></div>
+    <div class="section-body">
+      <p><strong>This is not a willpower or discipline issue.</strong></p>
+      <div class="check-box">
+        <div class="check-label">Emotion Check:</div>
+        <div class="check-step"><span class="arrow">&#x2192;</span> "Right now I feel down."</div>
+        <div class="check-step"><span class="arrow">&#x2192;</span> "I can choose &#x2014; or not."</div>
+        <div class="check-step"><span class="arrow">&#x2192;</span> "What if I felt confident?"</div>
+        <div class="check-step"><span class="arrow">&#x2192;</span> Relive a positive event.</div>
+      </div>
+    </div>
+  </div>
+  <div class="divider-gold"></div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-number">08</div><div class="section-title">Performance Drag</div></div>
+    <div class="section-body">
+      <p><strong>Highest status in the room wins.</strong> Everyone MIRRORS the highest status.</p>
+      <div class="drag-list">
+        <div class="drag-item"><span class="bullet"></span>Enter a meeting tight &#x2014; the room <strong>tightens.</strong></div>
+        <div class="drag-item"><span class="bullet"></span>Walk in steady &#x2014; the room <strong>expands.</strong></div>
+        <div class="drag-item"><span class="bullet"></span>Your tone dictates the room.</div>
+        <div class="drag-item"><span class="bullet"></span>Energy state and nervous state migrate to others.</div>
+      </div>
+      <p>Performance drag spreads through a company culture and impacts revenue.</p>
+      <p style="font-weight:600; margin-top:16px;">For leaders:</p>
+      <div class="drag-list">
+        <div class="drag-item"><span class="bullet"></span>Emotional recovery speed &#x2191; &#x2192; Financial recovery speed &#x2191;</div>
+        <div class="drag-item"><span class="bullet"></span>Inner hesitation &#x2192; stalled growth</div>
+        <div class="drag-item"><span class="bullet"></span>A fast decision-maker slows down to be protective</div>
+      </div>
+      <div class="callout">Top Performer question: What story is running in your head before you start?</div>
+      <p class="note">Drag racing in a parachute &#x2014; Stripes to Stars.</p>
+    </div>
+  </div>
+  <div class="divider-gold"></div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-number">09</div><div class="section-title">Coaching From the Right State</div></div>
+    <div class="section-body">
+      <div class="coach-pair">
+        <div class="coach-card coach-bad">Coach from tension<div class="coach-arrow">&#x2193; teaches defensiveness</div></div>
+        <div class="coach-card coach-good">Coach from regulated<div class="coach-arrow">&#x2193; teaches growth</div></div>
+      </div>
+      <div class="callout">Training is <em>State Transmission.</em></div>
+      <p class="note">Belief Window &#x2022; Dummy Curve &#x2022; Dumb Like a Fox &#x2014; when talking to someone who knows what you're doing, tell 'em.</p>
+    </div>
+  </div>
+  <div class="divider-gold"></div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-number">10</div><div class="section-title">It's a Tolerance Problem</div></div>
+    <div class="section-body">
+      <p><strong>Not a skill problem. Not a belief problem. It's a Tolerance problem.</strong></p>
+      <p>The nervous system sees lots of money as a threat. It will not let you get there. It pulls you back &#x2014; the nervous system is in control.</p>
+      <div class="ceiling-box">
+        <div class="ceiling-label">Money Ceiling &#x2014; Identity Threats</div>
+        <div class="ceiling-item">Pressure &#x2014; pay on, kick in</div>
+        <div class="ceiling-item">Control / Effort &#x2014; "must be HARD"</div>
+        <div class="ceiling-item">Fear of Exposure &#x2014; Visibility</div>
+        <div class="ceiling-item">Loss of Freedom</div>
+        <div class="ceiling-item">Unfamiliar territory &#x2192; UNSTABLE</div>
+      </div>
+      <p>Willpower and discipline alone &#x2192; more unresolved open files &#x2192; more worries &#x2192; holds us back.</p>
+      <div class="callout">If tolerance hasn't expanded &#x2014; the ceiling remains.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="final">
+    <h2>The Way Forward</h2>
+    <p>Start increasing what your system can tolerate.<br><br><strong>Expand the nervous system's capacity &#x2014; until tolerance exceeds the ceiling.</strong></p>
+  </div>
+</div>
+</body>
+</html>
